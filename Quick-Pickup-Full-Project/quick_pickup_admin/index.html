@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quick Pickup | Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B1C18'/%3E%3Ccircle cx='32' cy='16' r='4' fill='%23F5B036'/%3E%3Cpath d='M12 42 C12 26 21 19 32 19 C43 19 52 26 52 42 Z' fill='%23F5B036'/%3E%3Cpath d='M19 37 C21 29 26 25 31 24' stroke='%235B1C18' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Crect x='9' y='44' width='46' height='4' rx='2' fill='%23F5B036'/%3E%3Crect x='7' y='50' width='50' height='3.5' rx='1.75' fill='%23F5B036'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #5B1C18;
+      --primary-deep: #43120F;
+      --gold: #F5B036;
+      --gold-hover: #E09C22;
+      --gold-soft: #FDF0D5;
+      --bg: #FFF6EE;
+      --card: #FEFAF2;
+      --dark: #321B17;
+      --muted: #7C635D;
+      --border: #EADACB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--dark); }
+
+    .sidebar {
+      width: 245px; position: fixed; inset: 0 auto 0 0; background: var(--primary); color: var(--bg);
+      padding: 25px 18px; border-right: 1px solid var(--primary-deep); display: flex; flex-direction: column; z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; margin-bottom: 34px; color: var(--bg); }
+    .brand-logo-badge {
+      width: 44px; height: 44px; border-radius: 13px; background: rgba(245, 176, 54, 0.16);
+      border: 1px solid rgba(245, 176, 54, 0.42); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-logo-svg { width: 30px; height: 22px; display: block; }
+    .brand-text { font-size: 20px; font-weight: 900; line-height: 1.1; letter-spacing: -0.2px; }
+    .brand-text b { color: var(--gold); }
+    .brand small { display: block; font-size: 9px; letter-spacing: 1.8px; color: rgba(255, 246, 238, 0.68); margin-top: 3px; font-weight: 700; }
+
+    .nav {
+      border: 0; background: transparent; text-align: left; padding: 13px 14px; border-radius: 11px;
+      color: rgba(255, 246, 238, 0.88); font-weight: 700; font-size: 14px; margin: 3px 0; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav:hover { background: rgba(245, 176, 54, 0.18); color: #FFF6EE; }
+    .nav.active { background: var(--gold); color: var(--dark); box-shadow: 0 4px 12px rgba(50, 27, 23, 0.25); }
+    .nav i { margin-right: 12px; }
+
+    .profile { margin-top: auto; border-top: 1px solid rgba(255, 246, 238, 0.18); padding-top: 18px; font-weight: 700; color: var(--bg); }
+    .profile small { display: block; color: rgba(255, 246, 238, 0.68); font-weight: 400; margin-top: 2px; }
+
+    .main { margin-left: 245px; padding: 28px 34px; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+    .eyebrow { font-size: 10px; color: var(--muted); letter-spacing: 1.4px; font-weight: 800; }
+    .header h1 { font-size: 24px; color: var(--dark); }
+    .wrap { max-width: 1500px; margin: auto; }
+    .welcome { display: flex; justify-content: space-between; align-items: center; margin: 25px 0 18px; }
+    .welcome h2 { color: var(--dark); }
+    .welcome p, .sub { color: var(--muted); font-size: 12px; margin-top: 5px; }
+
+    .btn {
+      background: var(--gold); color: var(--dark); border: 0; padding: 11px 16px; border-radius: 9px;
+      font-weight: 800; cursor: pointer; transition: background 0.18s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--gold-hover); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 19px; box-shadow: 0 7px 25px rgba(50, 27, 23, 0.06); min-width: 0;
+    }
+    .statlabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .value { font-size: 27px; font-weight: 900; margin: 12px 0 5px; color: var(--dark); }
+    .positive { font-size: 11px; color: #1A7F55; font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; margin-top: 17px; }
+    .panelhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; }
+    .panelhead h3 { font-size: 15px; color: var(--dark); }
+    .panelhead h3 i { color: var(--primary); margin-right: 6px; }
+    .chart { height: 230px; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Top Restaurants Card */
+    .top-rest-list { display: flex; flex-direction: column; gap: 11px; }
+    .top-rest-item {
+      display: flex; align-items: center; gap: 13px; padding: 11px 14px; border-radius: 13px;
+      background: var(--bg); border: 1px solid var(--border); cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .top-rest-item:hover {
+      transform: translateY(-1px); border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(50, 27, 23, 0.08);
+    }
+    .rest-rank {
+      width: 28px; height: 28px; border-radius: 9px; background: var(--gold); color: var(--dark);
+      font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .rest-rank.muted-rank { background: var(--primary); color: var(--bg); }
+    .rest-thumb {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--gold-soft);
+      border: 1px solid rgba(245, 176, 54, 0.45); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .rest-info { flex: 1; min-width: 0; }
+    .rest-name { font-size: 13.5px; font-weight: 800; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rest-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .rest-rating { color: #B47408; font-weight: 800; }
+    .rest-stats { text-align: right; flex-shrink: 0; }
+    .rest-orders { font-size: 13px; font-weight: 900; color: var(--dark); }
+    .rest-charge { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    .tablewrap { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    th { text-align: left; padding: 12px 9px; font-size: 10px; color: var(--muted); letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+    td { padding: 13px 9px; font-size: 12px; color: #4A302B; border-bottom: 1px solid #F1E5D8; }
+    td b { color: var(--dark); }
+
+    .pill { padding: 6px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; background: var(--gold-soft); color: #8C5A08; }
+    .Preparing { background: #FBE6D4; color: #8F3D14; }
+    .Ready, .Active { background: #E3F5EB; color: #16764E; }
+    .Completed { background: #EFE4E2; color: var(--primary); }
+    .Cancelled { background: #FCE4E4; color: #B53333; }
+
+    .control { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #FFFBF5; color: var(--dark); outline: none; font-family: inherit; }
+    .control:focus { border-color: var(--primary); }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .page .stats { margin-bottom: 18px; }
+
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: var(--primary); color: var(--bg);
+      border-left: 4px solid var(--gold); padding: 13px 18px; border-radius: 10px; display: none;
+      z-index: 10; box-shadow: 0 8px 24px rgba(50, 27, 23, 0.25);
+    }
+    .toast.show { display: block; }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .settings-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .settings-form label, .settings-label { display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .settings-form .control, .settings-label .control { width: 100%; font-size: 12px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+    .setting-row:last-child { border-bottom: 0; }
+    .setting-row b { font-size: 12px; color: var(--dark); }
+    .setting-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--primary); }
+    .settings-label { margin: 14px 0; }
+    .charge-divider { border: 0; border-top: 1px solid var(--border); margin: 17px 0; }
+    .charge-val { float: right; color: var(--dark); }
+
+    /* Dark Mode */
+    .dark-admin { --bg: #1E110F; --card: #2B1815; --dark: #FFF6EE; --muted: #CBB3A8; --border: #482722; color: var(--dark); }
+    .dark-admin .sidebar { background: #3D120F; border-right-color: #2A0B09; }
+    .dark-admin .control { background: #221210; color: #FFF6EE; border-color: #4E2C26; }
+    .dark-admin .nav.active, .dark-admin .btn { background: var(--gold); color: #321B17; }
+    .dark-admin .panelhead h3 i { color: var(--gold); }
+    .dark-admin td { color: #EADACB; border-bottom-color: #3E211D; }
+    .dark-admin .Completed { background: rgba(245, 176, 54, 0.2); color: var(--gold); }
+    .dark-admin .top-rest-item { background: #221210; border-color: #482722; }
+    .dark-admin .rest-thumb { background: #3D1D18; border-color: rgba(245, 176, 54, 0.35); }
+    .dark-admin .rest-rating { color: var(--gold); }
+
+    /* Unique Model-Type Footer */
+    .qp-footer-wrap { margin-top: 36px; position: relative; }
+    .qp-footer { border-radius: 28px; overflow: hidden; background: var(--primary); color: var(--bg); box-shadow: 0 16px 38px rgba(50, 27, 23, 0.18); position: relative; }
+    .footer-arch-top { display: block; width: 100%; height: 36px; background: var(--bg); }
+    .qp-footer-body { padding: 28px 38px 26px; position: relative; overflow: hidden; background: linear-gradient(155deg, #5B1C18 0%, #4A1512 100%); }
+    .footer-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .footer-decor svg { position: absolute; opacity: 0.08; stroke: #F5B036; fill: none; }
+    .decor-chef { top: 24px; right: 24px; width: 92px; height: 92px; transform: rotate(14deg); }
+    .decor-plate { bottom: 68px; left: -12px; width: 84px; height: 84px; }
+
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 0.95fr 1.25fr 1.05fr; gap: 24px; align-items: stretch; position: relative; z-index: 1; }
+    .footer-brand-card {
+      background: rgba(50, 27, 23, 0.45); border: 1px solid rgba(245, 176, 54, 0.28); border-top: 3px solid var(--gold);
+      border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .footer-brand-top { display: flex; align-items: center; gap: 13px; }
+    .footer-cloche-badge {
+      width: 54px; height: 54px; border-radius: 15px; background: rgba(245, 176, 54, 0.16);
+      border: 1px solid rgba(245, 176, 54, 0.4); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .footer-cloche { width: 38px; height: 28px; }
+    .footer-brand { font-size: 23px; font-weight: 900; line-height: 1.1; color: #FFF6EE; letter-spacing: -0.3px; }
+    .footer-brand span { color: var(--gold); }
+    .footer-tagline { font-size: 12.5px; line-height: 1.5; color: rgba(255, 246, 238, 0.86); }
+    .footer-hours-pill {
+      display: inline-flex; align-items: center; gap: 7px; width: fit-content; padding: 6px 12px; border-radius: 999px;
+      background: rgba(245, 176, 54, 0.16); border: 1px solid rgba(245, 176, 54, 0.35); color: var(--gold); font-size: 11px; font-weight: 700;
+    }
+
+    .footer-col { padding: 8px 4px; display: flex; flex-direction: column; }
+    .footer-heading { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .footer-heading::before { content: ''; width: 14px; height: 3px; border-radius: 99px; background: var(--gold); display: inline-block; }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      color: rgba(255, 246, 238, 0.9); text-decoration: none; font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: color 0.16s ease, transform 0.16s ease;
+    }
+    .footer-links a i { font-size: 11px; color: var(--gold); }
+    .footer-links a:hover { color: var(--gold); transform: translateX(3px); }
+
+    .footer-contact { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-contact li {
+      display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 12px;
+      background: rgba(255, 246, 238, 0.07); border: 1px solid rgba(255, 246, 238, 0.12); font-size: 12.5px; color: rgba(255, 246, 238, 0.94);
+    }
+    .contact-ico {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--dark);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;
+    }
+    .footer-contact a { color: inherit; text-decoration: none; }
+    .footer-contact a:hover { color: var(--gold); }
+
+    .footer-socials { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .social-btn {
+      width: 40px; height: 40px; border-radius: 12px; background: #FFF6EE; color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 16px; text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+    .social-btn:hover { background: var(--gold); color: var(--dark); transform: translateY(-3px); }
+
+    .footer-bottom {
+      margin-top: 26px; padding: 13px 20px; border-radius: 14px; background: rgba(50, 27, 23, 0.55);
+      border: 1px solid rgba(255, 246, 238, 0.12); display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; font-size: 12px; color: rgba(255, 246, 238, 0.86);
+    }
+    .footer-legal { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-legal a { color: rgba(255, 246, 238, 0.9); text-decoration: none; cursor: pointer; }
+    .footer-legal a:hover { color: var(--gold); }
+    .footer-sep { color: rgba(245, 176, 54, 0.55); }
+    .footer-top-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--gold); color: var(--dark);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .footer-top-btn:hover { background: var(--gold-hover); transform: translateY(-2px); }
+
+    .dark-admin .footer-arch-top { background: #1E110F; }
+    .dark-admin .footer-arch-bg { fill: #3D120F; }
+    .dark-admin .qp-footer-body { background: linear-gradient(155deg, #3D120F 0%, #2C0D0B 100%); }
+
+    @media (max-width: 1120px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 950px) { .settings-grid, .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) {
+      .settings-form, .footer-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; width: auto; display: block; padding: 12px; }
+      .brand { margin: 0 0 10px; }
+      .nav { display: inline-block; padding: 9px 12px; }
+      .profile { display: none; }
+      .main { margin: 0; padding: 15px; }
+      .header h1 { font-size: 19px; }
+      .welcome { align-items: flex-start; gap: 10px; }
+      .qp-footer-body { padding: 26px 20px 22px; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+    @media print { .sidebar, .btn, .toolbar, .qp-footer-wrap { display: none; } .main { margin: 0; } }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo-badge" aria-hidden="true">
+        <svg class="brand-logo-svg" viewBox="0 0 120 76">
+          <circle cx="60" cy="11" r="6" fill="#F5B036"/>
+          <path d="M20 53 C20 28 38 16 60 16 C82 16 100 28 100 53 Z" fill="#F5B036"/>
+          <path d="M32 45 C35 32 45 25 56 24" stroke="#5B1C18" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <rect x="14" y="55" width="92" height="6" rx="3" fill="#F5B036"/>
+          <rect x="10" y="64" width="100" height="5" rx="2.5" fill="#F5B036"/>
+        </svg>
+      </span>
+      <div class="brand-text">Quick <b>Pickup</b><small>ADMIN PORTAL</small></div>
+    </div>
+    <button class="nav active" onclick="page('dashboard',this)"><i class="bi bi-grid"></i>Dashboard</button>
+    <button class="nav" onclick="page('orders',this)"><i class="bi bi-receipt"></i>Orders</button>
+    <button class="nav" onclick="page('hotels',this)"><i class="bi bi-shop"></i>Hotels</button>
+    <button class="nav" onclick="page('customers',this)"><i class="bi bi-people"></i>Customers</button>
+    <button class="nav" onclick="page('reports',this)"><i class="bi bi-bar-chart"></i>Reports</button>
+    <button class="nav" onclick="page('settings',this)"><i class="bi bi-gear"></i>Settings</button>
+    <div class="profile">Admin User<small>Quick Pickup Management</small></div>
+  </aside>
+
+  <main class="main">
+    <div class="wrap">
+      <header class="header">
+        <div>
+          <div class="eyebrow">QUICK PICKUP / MANAGEMENT</div>
+          <h1 id="heading">Dashboard Overview</h1>
+        </div>
+        <button class="btn" onclick="notify('You are all caught up!')"><i class="bi bi-bell"></i> Notifications</button>
+      </header>
+
+      <section id="dashboard" class="page active">
+        <div class="welcome">
+          <div>
+            <h2>Good afternoon 👋</h2>
+            <p>Here's what's happening with Quick Pickup today.</p>
+          </div>
+          <button class="btn" onclick="window.print()">Export report</button>
+        </div>
+
+        <div class="stats">
+          <div class="card"><div class="statlabel">Total Orders</div><div class="value" id="totalOrders">1,284</div><div class="positive">↑ 12.8% vs last month</div></div>
+          <div class="card"><div class="statlabel">Total Revenue</div><div class="value">₹2,48,650</div><div class="positive">↑ 8.4% vs last month</div></div>
+          <div class="card"><div class="statlabel">Active Hotels</div><div class="value" id="activeHotels">4</div><div class="positive">Partner hotels</div></div>
+          <div class="card"><div class="statlabel">Customers</div><div class="value">3,642</div><div class="positive">↑ 18.2% vs last month</div></div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="panelhead">
+              <div><h3>Revenue Analytics</h3><p class="sub">Weekly revenue overview</p></div>
+              <select class="control" id="period" onchange="changeChart()">
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+              </select>
+            </div>
+            <div class="chart"><canvas id="revenueChart"></canvas></div>
+          </div>
+          <div class="card">
+            <h3>Hotel Order Charges</h3>
+            <p class="sub">₹5 platform charge per order</p>
+            <div class="value">₹6,420</div>
+            <p class="sub">Illustrative charge total</p>
+            <hr class="charge-divider">
+            <p class="sub">Eligible orders <b class="charge-val">1,284</b></p><br>
+            <p class="sub">Charge per order <b class="charge-val">₹5</b></p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="panelhead">
+              <div>
+                <h3><i class="bi bi-award-fill"></i>Top Restaurants</h3>
+                <p class="sub">Highest-performing pickup partners</p>
+              </div>
+              <button class="btn" onclick="page('hotels')">View all</button>
+            </div>
+            <div class="top-rest-list" id="topRestaurants"></div>
+          </div>
+          <div class="card">
+            <h3>Order Status</h3>
+            <div class="chart"><canvas id="statusChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="orders" class="page">
+        <div class="welcome">
+          <div><h2>Order Management</h2><p>Search orders and update pickup status.</p></div>
+          <button class="btn" onclick="exportCSV()">Export Orders</button>
+        </div>
+        <div class="stats">
+          <div class="card"><div class="statlabel">All Orders</div><div class="value" id="allCount">8</div></div>
+          <div class="card"><div class="statlabel">Pending</div><div class="value" id="pendingCount">2</div></div>
+          <div class="card"><div class="statlabel">Preparing</div><div class="value" id="prepCount">2</div></div>
+          <div class="card"><div class="statlabel">Ready</div><div class="value" id="readyCount">2</div></div>
+        </div>
+        <div class="card">
+          <div class="panelhead">
+            <h3>All Orders</h3>
+            <div class="toolbar">
+              <input class="control" id="orderSearch" placeholder="Search orders..." oninput="renderOrders()">
+              <select class="control" id="statusFilter" onchange="renderOrders()">
+                <option>All</option><option>Pending</option><option>Preparing</option><option>Ready</option><option>Completed</option><option>Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>HOTEL</th><th>ITEMS</th><th>AMOUNT</th><th>PICKUP</th><th>STATUS</th><th>UPDATE</th></tr></thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="hotels" class="page">
+        <div class="welcome">
+          <div><h2>Hotel Management</h2><p>Manage restaurant partners.</p></div>
+          <button class="btn" onclick="addHotel()">+ Add Hotel</button>
+        </div>
+        <div class="stats">
+          <div class="card"><div class="statlabel">Total Hotels</div><div class="value" id="hotelCount">4</div></div>
+          <div class="card"><div class="statlabel">Active Hotels</div><div class="value" id="hotelActive">4</div></div>
+          <div class="card"><div class="statlabel">Orders</div><div class="value">1,284</div></div>
+          <div class="card"><div class="statlabel">Platform charges</div><div class="value">₹6,420</div></div>
+        </div>
+        <div class="card">
+          <div class="panelhead">
+            <h3>Hotel Directory</h3>
+            <input class="control" id="hotelSearch" placeholder="Search hotel" oninput="renderHotels()">
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>HOTEL</th><th>LOCATION</th><th>ORDERS</th><th>₹5 CHARGES</th><th>STATUS</th></tr></thead>
+              <tbody id="hotelTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="customers" class="page">
+        <div class="welcome">
+          <div><h2>Customer Management</h2><p>Registered customer information.</p></div>
+          <button class="btn" onclick="window.print()">Export List</button>
+        </div>
+        <div class="stats">
+          <div class="card"><div class="statlabel">Total Customers</div><div class="value">3,642</div></div>
+          <div class="card"><div class="statlabel">Active Today</div><div class="value">186</div></div>
+          <div class="card"><div class="statlabel">New Customers</div><div class="value">428</div></div>
+          <div class="card"><div class="statlabel">Repeat Customers</div><div class="value">62%</div></div>
+        </div>
+        <div class="card">
+          <div class="panelhead">
+            <h3>Customer Directory</h3>
+            <input class="control" id="customerSearch" placeholder="Search customer" oninput="renderCustomers()">
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>PHONE</th><th>ORDERS</th><th>LAST ORDER</th><th>STATUS</th></tr></thead>
+              <tbody id="customerTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="reports" class="page">
+        <div class="welcome">
+          <div><h2>Reports &amp; Analytics</h2><p>Revenue, orders and hotel charges.</p></div>
+          <button class="btn" onclick="window.print()">Print Report</button>
+        </div>
+        <div class="stats">
+          <div class="card"><div class="statlabel">Gross Revenue</div><div class="value">₹2,48,650</div></div>
+          <div class="card"><div class="statlabel">Orders Processed</div><div class="value">1,284</div></div>
+          <div class="card"><div class="statlabel">₹5 Order Charges</div><div class="value">₹6,420</div></div>
+          <div class="card"><div class="statlabel">Average Order</div><div class="value">₹194</div></div>
+        </div>
+        <div class="card">
+          <h3>Monthly Revenue Report</h3>
+          <div class="chart"><canvas id="reportChart"></canvas></div>
+        </div>
+      </section>
+
+      <section id="settings" class="page">
+        <div class="welcome">
+          <div><h2>Settings</h2><p>Manage admin account, preferences and security.</p></div>
+          <button class="btn" onclick="saveSettings()"><i class="bi bi-check2"></i> Save Settings</button>
+        </div>
+        <div class="settings-grid">
+          <div class="card">
+            <div class="panelhead"><h3><i class="bi bi-person-circle"></i> Admin Profile</h3></div>
+            <div class="settings-form">
+              <label>Full name<input class="control" id="adminName" value="Admin User"></label>
+              <label>Email address<input class="control" id="adminEmail" type="email" value="admin@quickpickup.example"></label>
+              <label>Phone number<input class="control" id="adminPhone" value="+91 90000 00000"></label>
+              <label>Role<input class="control" value="Administrator" disabled></label>
+            </div>
+            <button class="btn" onclick="saveProfile()">Update Profile</button>
+          </div>
+
+          <div class="card">
+            <div class="panelhead"><h3><i class="bi bi-sliders"></i> Preferences</h3></div>
+            <div class="setting-row"><div><b>Email notifications</b><p class="sub">Receive order and account emails</p></div><input type="checkbox" id="emailNotifications" checked></div>
+            <div class="setting-row"><div><b>New order alerts</b><p class="sub">Notify when a customer places an order</p></div><input type="checkbox" id="orderAlerts" checked></div>
+            <div class="setting-row"><div><b>Dark mode</b><p class="sub">Use a darker dashboard appearance</p></div><input type="checkbox" id="adminDarkMode" onchange="toggleAdminDark(this.checked)"></div>
+            <label class="settings-label">Language
+              <select class="control" id="adminLanguage"><option>English</option><option>Tamil</option><option>Hindi</option></select>
+            </label>
+            <label class="settings-label">Currency
+              <select class="control" id="adminCurrency"><option>INR (₹)</option><option>USD ($)</option></select>
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="panelhead"><h3><i class="bi bi-shield-lock"></i> Security</h3></div>
+            <p class="sub" style="margin-bottom:12px">Keep your administrator account secure.</p>
+            <label class="settings-label">Current password<input class="control" id="currentPassword" type="password" placeholder="Enter current password"></label>
+            <label class="settings-label">New password<input class="control" id="newPassword" type="password" placeholder="Enter new password"></label>
+            <label class="settings-label">Confirm new password<input class="control" id="confirmPassword" type="password" placeholder="Confirm new password"></label>
+            <button class="btn" onclick="changeAdminPassword()">Change Password</button>
+            <p class="sub" style="margin-top:12px">Demo UI only: connect a secure authentication backend before using password changes.</p>
+          </div>
+
+          <div class="card">
+            <div class="panelhead"><h3><i class="bi bi-life-preserver"></i> Help &amp; About</h3></div>
+            <div class="setting-row"><div><b>Help &amp; Support</b><p class="sub">Contact the Quick Pickup support team</p></div><button class="control" onclick="notify('Support: support@quickpickup.in')">Contact</button></div>
+            <div class="setting-row"><div><b>Application version</b><p class="sub">Quick Pickup Admin Portal</p></div><b>1.0.0</b></div>
+            <div class="setting-row"><div><b>Sign out</b><p class="sub">End this admin session</p></div><button class="control" onclick="adminLogout()">Log out</button></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="qp-footer-wrap">
+        <footer class="qp-footer" aria-label="Quick Pickup Footer">
+          <svg class="footer-arch-top" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,34 Q300,-6 600,18 T1200,14 L1200,44 L0,44 Z" fill="#F5B036"></path>
+            <path class="footer-arch-bg" d="M0,40 Q300,2 600,26 T1200,22 L1200,44 L0,44 Z" fill="#5B1C18"></path>
+          </svg>
+
+          <div class="qp-footer-body">
+            <div class="footer-decor" aria-hidden="true">
+              <svg class="decor-chef" viewBox="0 0 64 64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 32c-5 0-9-4-9-9a9 9 0 0 1 11-8.7A11 11 0 0 1 44 14.3 9 9 0 0 1 55 23c0 5-4 9-9 9v14H18V32z"/>
+                <path d="M18 46h28M26 36v10M38 36v10"/>
+              </svg>
+              <svg class="decor-plate" viewBox="0 0 48 48" stroke-width="2">
+                <circle cx="24" cy="24" r="19"/>
+                <circle cx="24" cy="24" r="11"/>
+              </svg>
+            </div>
+
+            <div class="footer-grid">
+              <div class="footer-brand-card">
+                <div class="footer-brand-top">
+                  <div class="footer-cloche-badge">
+                    <svg class="footer-cloche" viewBox="0 0 120 76" aria-hidden="true">
+                      <circle cx="60" cy="11" r="6" fill="#F5B036"/>
+                      <path d="M20 53 C20 28 38 16 60 16 C82 16 100 28 100 53 Z" fill="#F5B036"/>
+                      <path d="M32 45 C35 32 45 25 56 24" stroke="#5B1C18" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                      <rect x="14" y="55" width="92" height="6" rx="3" fill="#F5B036"/>
+                      <rect x="10" y="64" width="100" height="5" rx="2.5" fill="#F5B036"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="footer-brand">Quick <span>Pickup</span></div>
+                    <div style="font-size:10px;letter-spacing:1.4px;color:rgba(255,246,238,0.65);font-weight:700;margin-top:2px;">ORDER AHEAD PORTAL</div>
+                  </div>
+                </div>
+                <p class="footer-tagline">Skip the Queue. Enjoy Your Food. Built for fast hotel food pickups across Chennai.</p>
+                <div class="footer-hours-pill"><i class="bi bi-clock-fill"></i> Pickup Hours: 7 AM – 11 PM</div>
+              </div>
+
+              <div class="footer-col">
+                <div class="footer-heading">Quick Links</div>
+                <ul class="footer-links">
+                  <li><a href="#dashboard" onclick="event.preventDefault();page('dashboard');window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-chevron-right"></i>Home</a></li>
+                  <li><a href="#hotels" onclick="event.preventDefault();page('hotels');window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-chevron-right"></i>Browse Restaurants</a></li>
+                  <li><a href="#orders" onclick="event.preventDefault();page('orders');window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-chevron-right"></i>Track Order</a></li>
+                  <li><a href="#reports" onclick="event.preventDefault();page('reports');window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-chevron-right"></i>Reports &amp; Analytics</a></li>
+                  <li><a href="#settings" onclick="event.preventDefault();page('settings');window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-chevron-right"></i>About Us</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <div class="footer-heading">Contact Us</div>
+                <ul class="footer-contact">
+                  <li><span class="contact-ico"><i class="bi bi-telephone-fill"></i></span><a href="tel:+919876543210">+91 98765 43210</a></li>
+                  <li><span class="contact-ico"><i class="bi bi-envelope-fill"></i></span><a href="mailto:support@quickpickup.in">support@quickpickup.in</a></li>
+                  <li><span class="contact-ico"><i class="bi bi-geo-alt-fill"></i></span><span>Chennai, Tamil Nadu</span></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <div class="footer-heading">Follow Us</div>
+                <div class="footer-socials">
+                  <a class="social-btn" href="#instagram" aria-label="Instagram" onclick="event.preventDefault();notify('Instagram: @quickpickup.in')"><i class="bi bi-instagram"></i></a>
+                  <a class="social-btn" href="#youtube" aria-label="YouTube" onclick="event.preventDefault();notify('YouTube: Quick Pickup Official')"><i class="bi bi-youtube"></i></a>
+                  <a class="social-btn" href="#x" aria-label="X" onclick="event.preventDefault();notify('X: @quickpickup_in')"><i class="bi bi-twitter-x"></i></a>
+                  <a class="social-btn" href="#linkedin" aria-label="LinkedIn" onclick="event.preventDefault();notify('LinkedIn: Quick Pickup India')"><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <div class="footer-legal">
+                <a href="#terms" onclick="event.preventDefault();notify('Terms & Conditions — Quick Pickup Portal')">Terms &amp; Conditions</a>
+                <span class="footer-sep">•</span>
+                <a href="#privacy" onclick="event.preventDefault();notify('Privacy Policy — Quick Pickup Portal')">Privacy Policy</a>
+                <span class="footer-sep">•</span>
+                <a href="#about" onclick="event.preventDefault();page('settings');window.scrollTo({top:0,behavior:'smooth'})">About Us</a>
+              </div>
+              <button class="footer-top-btn" title="Back to top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-arrow-up"></i></button>
+              <div>© 2026 Quick Pickup. All rights reserved.</div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let orders = [
+      { id: 'QP10284', name: 'Arun Kumar', hotel: 'SS Hyderabad Biryani', items: '2 Items', amount: 335, time: '1:45 PM', status: 'Preparing' },
+      { id: 'QP10283', name: 'Priya S', hotel: 'Hotel Saravana Bhavan', items: '1 Item', amount: 95, time: '1:50 PM', status: 'Ready' },
+      { id: 'QP10282', name: 'Karthik M', hotel: 'Dindigul Thalappakatti', items: '3 Items', amount: 480, time: '2:00 PM', status: 'Pending' },
+      { id: 'QP10281', name: 'Divya R', hotel: 'Royal Biryani House', items: '2 Items', amount: 260, time: '1:20 PM', status: 'Completed' },
+      { id: 'QP10280', name: 'Vignesh P', hotel: 'SS Hyderabad Biryani', items: '1 Item', amount: 240, time: '1:15 PM', status: 'Ready' },
+      { id: 'QP10279', name: 'Meena K', hotel: 'Hotel Saravana Bhavan', items: '2 Items', amount: 160, time: '1:05 PM', status: 'Preparing' },
+      { id: 'QP10278', name: 'Sanjay T', hotel: 'Dindigul Thalappakatti', items: '1 Item', amount: 285, time: '12:55 PM', status: 'Completed' },
+      { id: 'QP10277', name: 'Nithya V', hotel: 'Royal Biryani House', items: '2 Items', amount: 190, time: '12:40 PM', status: 'Pending' }
+    ];
+    let hotels = [
+      ['SS Hyderabad Biryani', 'Anna Nagar', 420, 'Active', '🍗', 4.9],
+      ['Dindigul Thalappakatti', 'T. Nagar', 385, 'Active', '🍛', 4.8],
+      ['Hotel Saravana Bhavan', 'Adyar', 326, 'Active', '🥞', 4.8],
+      ['Royal Biryani House', 'Velachery', 284, 'Active', '🍲', 4.7]
+    ];
+    let customers = [
+      ['Arun Kumar', 'arun@example.com', '9876543210', 18, 'Today', 'Active'],
+      ['Priya S', 'priya@example.com', '9876543211', 12, 'Today', 'Active'],
+      ['Karthik M', 'karthik@example.com', '9876543212', 9, 'Yesterday', 'Active'],
+      ['Divya R', 'divya@example.com', '9876543213', 24, 'Yesterday', 'Active'],
+      ['Vignesh P', 'vignesh@example.com', '9876543214', 6, '22 Nov', 'Active'],
+      ['Meena K', 'meena@example.com', '9876543215', 3, '21 Nov', 'Inactive']
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    function notify(s) {
+      $('toast').textContent = s;
+      $('toast').classList.add('show');
+      setTimeout(() => $('toast').classList.remove('show'), 2200);
+    }
+
+    function page(id, btn) {
+      document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+      $(id).classList.add('active');
+      document.querySelectorAll('.nav').forEach(x => x.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else [...document.querySelectorAll('.nav')].find(x => x.getAttribute('onclick').includes("'" + id + "'"))?.classList.add('active');
+      $('heading').textContent = ({
+        dashboard: 'Dashboard Overview', orders: 'Order Management', hotels: 'Hotel Management',
+        customers: 'Customer Management', reports: 'Reports & Analytics', settings: 'Settings'
+      })[id];
+    }
+
+    function badge(s) { return `<span class="pill ${s}">${s}</span>`; }
+
+    function saveSettings() {
+      localStorage.setItem('qpAdminSettings', JSON.stringify({
+        emailNotifications: $('emailNotifications').checked,
+        orderAlerts: $('orderAlerts').checked,
+        language: $('adminLanguage').value,
+        currency: $('adminCurrency').value,
+        dark: $('adminDarkMode').checked
+      }));
+      notify('Settings saved in this browser');
+    }
+
+    function loadSettings() {
+      try {
+        let s = JSON.parse(localStorage.getItem('qpAdminSettings') || '{}');
+        if (s.emailNotifications !== undefined) $('emailNotifications').checked = s.emailNotifications;
+        if (s.orderAlerts !== undefined) $('orderAlerts').checked = s.orderAlerts;
+        if (s.language) $('adminLanguage').value = s.language;
+        if (s.currency) $('adminCurrency').value = s.currency;
+        if (s.dark !== undefined) { $('adminDarkMode').checked = s.dark; toggleAdminDark(s.dark); }
+      } catch (e) {}
+    }
+
+    function toggleAdminDark(on) { document.body.classList.toggle('dark-admin', on); }
+
+    function saveProfile() {
+      let n = $('adminName').value.trim(), e = $('adminEmail').value.trim();
+      if (!n || !e) { notify('Name and email are required'); return; }
+      localStorage.setItem('qpAdminProfile', JSON.stringify({ name: n, email: e, phone: $('adminPhone').value }));
+      notify('Admin profile saved in this browser');
+    }
+
+    function changeAdminPassword() {
+      let a = $('currentPassword').value, b = $('newPassword').value, c = $('confirmPassword').value;
+      if (!a || !b || !c) { notify('Complete all password fields'); return; }
+      if (b.length < 8) { notify('New password must contain at least 8 characters'); return; }
+      if (b !== c) { notify('New passwords do not match'); return; }
+      notify('Demo only: connect authentication to change password');
+    }
+
+    function adminLogout() {
+      if (confirm('Log out of the admin demo?')) notify('Demo logout selected. Add authentication to end a real session.');
+    }
+
+    function openHotelFromTop(name) {
+      page('hotels');
+      $('hotelSearch').value = name;
+      renderHotels();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderTopRestaurants() {
+      const top = [...hotels].sort((a, b) => b[2] - a[2]).slice(0, 4);
+      $('topRestaurants').innerHTML = top.map((h, i) => `
+        <div class="top-rest-item" onclick="openHotelFromTop('${h[0].replace(/'/g, "\\'")}')">
+          <span class="rest-rank ${i >= 3 ? 'muted-rank' : ''}">${i + 1}</span>
+          <span class="rest-thumb" aria-hidden="true">${h[4] || '🍽️'}</span>
+          <div class="rest-info">
+            <div class="rest-name">${h[0]}</div>
+            <div class="rest-meta">
+              <span><i class="bi bi-geo-alt"></i> ${h[1]}</span>
+              <span class="rest-rating"><i class="bi bi-star-fill"></i> ${h[5] || '4.7'}</span>
+            </div>
+          </div>
+          <div class="rest-stats">
+            <div class="rest-orders">${h[2].toLocaleString('en-IN')} orders</div>
+            <div class="rest-charge">₹${(h[2] * 5).toLocaleString('en-IN')} charges</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderOrders() {
+      let q = $('orderSearch').value.toLowerCase(), f = $('statusFilter').value;
+      let a = orders.filter(o => (f === 'All' || o.status === f) && Object.values(o).join(' ').toLowerCase().includes(q));
+      $('ordersTable').innerHTML = a.map(o =>
+        `<tr><td><b>${o.id}</b></td><td>${o.name}</td><td>${o.hotel}</td><td>${o.items}</td><td>₹${o.amount}</td><td>${o.time}</td><td>${badge(o.status)}</td><td><select class="control" onchange="updateStatus('${o.id}',this.value)">${['Pending','Preparing','Ready','Completed','Cancelled'].map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`
+      ).join('') || '<tr><td colspan="8">No matching orders</td></tr>';
+      $('allCount').textContent = orders.length;
+      $('pendingCount').textContent = orders.filter(o => o.status === 'Pending').length;
+      $('prepCount').textContent = orders.filter(o => o.status === 'Preparing').length;
+      $('readyCount').textContent = orders.filter(o => o.status === 'Ready').length;
+    }
+
+    function updateStatus(id, s) {
+      orders.find(o => o.id === id).status = s;
+      renderOrders();
+      notify('Order status updated');
+    }
+
+    function renderHotels() {
+      let q = $('hotelSearch').value.toLowerCase();
+      $('hotelTable').innerHTML = hotels.filter(h => h.slice(0, 4).join(' ').toLowerCase().includes(q)).map(h =>
+        `<tr><td><b>${h[0]}</b></td><td>${h[1]}</td><td>${h[2]}</td><td>₹${(h[2] * 5).toLocaleString('en-IN')}</td><td>${badge(h[3])}</td></tr>`
+      ).join('');
+      $('hotelCount').textContent = hotels.length;
+      $('hotelActive').textContent = hotels.filter(h => h[3] === 'Active').length;
+      $('activeHotels').textContent = hotels.filter(h => h[3] === 'Active').length;
+      renderTopRestaurants();
+    }
+
+    function addHotel() {
+      let n = prompt('Hotel name');
+      if (!n) return;
+      let l = prompt('Hotel location') || 'Not specified';
+      hotels.push([n, l, 0, 'Active', '🍽️', 4.6]);
+      renderHotels();
+      notify('Hotel added');
+    }
+
+    function renderCustomers() {
+      let q = $('customerSearch').value.toLowerCase();
+      $('customerTable').innerHTML = customers.filter(c => c.join(' ').toLowerCase().includes(q)).map(c =>
+        `<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td><td>${badge(c[5] === 'Active' ? 'Ready' : 'Cancelled')}</td></tr>`
+      ).join('');
+    }
+
+    function exportCSV() {
+      let rows = [['Order','Customer','Hotel','Items','Amount','Pickup','Status'], ...orders.map(o => [o.id, o.name, o.hotel, o.items, o.amount, o.time, o.status])];
+      let csv = rows.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\n');
+      let a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'quick-pickup-orders.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      notify('Orders exported');
+    }
+
+    new Chart($('revenueChart').getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          data: [24500, 31000, 28000, 39000, 35000, 47000, 44150],
+          borderColor: '#5B1C18', backgroundColor: 'rgba(245, 176, 54, 0.24)',
+          pointBackgroundColor: '#F5B036', pointBorderColor: '#5B1C18', pointRadius: 4, fill: true, tension: 0.4
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+
+    function changeChart() {
+      let c = Chart.getChart('revenueChart');
+      if ($('period').value === 'week') {
+        c.data.labels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+        c.data.datasets[0].data = [24500, 31000, 28000, 39000, 35000, 47000, 44150];
+      } else {
+        c.data.labels = ['1-5','6-10','11-15','16-20','21-25','26-30'];
+        c.data.datasets[0].data = [52000, 68000, 73500, 81200, 92400, 110500];
+      }
+      c.update();
+    }
+
+    new Chart($('statusChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Preparing','Ready','Completed','Pending'],
+        datasets: [{ data: [42, 36, 50, 18], backgroundColor: ['#F5B036','#1F8A5B','#5B1C18','#B86A28'], borderWidth: 0 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    new Chart($('reportChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [{ data: [120,145,138,165,180,172,205,218,198,230,249,0], backgroundColor: '#F5B036', hoverBackgroundColor: '#5B1C18', borderRadius: 7 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+
+    try {
+      let p = JSON.parse(localStorage.getItem('qpAdminProfile') || '{}');
+      if (p.name) $('adminName').value = p.name;
+      if (p.email) $('adminEmail').value = p.email;
+      if (p.phone) $('adminPhone').value = p.phone;
+    } catch (e) {}
+
+    loadSettings(); renderOrders(); renderHotels(); renderCustomers();
+  </script>
+</body>
+</html>
