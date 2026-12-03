@@ -90,6 +90,12 @@ Once the restaurant prepares the food, customers receive a notification and can 
 
 *The final technology stack will depend on the team's implementation decisions.*
 
+## Current map and rating demo
+
+- The restaurant map uses Leaflet with OpenStreetMap tiles and attribution. Only A2B and McDonald's have matched OpenStreetMap place pins in the current data; the other restaurant addresses remain unpinned rather than using guessed coordinates. Directions open a Google Maps search.
+- Food-card ratings are sample preview values derived from the existing menu rating fields. They are labeled as demo data and are not customer feedback.
+- Reviews submitted in the UI are stored in the current browser's local storage. A named local profile is required, and a user can edit or remove their own local review. This is not secure authentication, a shared database, or cross-device persistence.
+
 ---
 
 ## 📂 Main Modules

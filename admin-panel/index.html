@@ -11,14 +11,18 @@
 
 <style>
 :root {
-  --orange:#ff6b2b;
-  --light:#fff2e9;
-  --dark:#25232a;
-  --muted:#99939b;
-  --green:#16a36c;
-  --purple:#8569db;
-  --blue:#4789d9;
-  --bg:#fffaf7;
+  --orange:#70251f;
+  --light:#f3e5df;
+  --dark:#38231f;
+  --muted:#a87d62;
+  --green:#5e785f;
+  --purple:#70251f;
+  --blue:#8b3026;
+  --bg:#fbf8f2;
+  --surface:#fffdf9;
+  --accent:#f4c13d;
+  --accent-hover:#e8b52f;
+  --border:#e8dcd0;
 }
 * {box-sizing:border-box;margin:0;padding:0}
 body {
@@ -31,9 +35,9 @@ button,input,select {font-family:inherit}
   width:250px;
   position:fixed;
   top:0;bottom:0;left:0;
-  background:white;
+  background:#fffdf9;
   padding:25px 18px;
-  border-right:1px solid #eee;
+  border-right:1px solid #e8dcd0;
   z-index:10;
   display:flex;
   flex-direction:column;
@@ -48,7 +52,7 @@ button,input,select {font-family:inherit}
 }
 .logo {
   background:var(--orange);
-  color:white;
+  color:#fffdf9;
   width:43px;height:43px;
   border-radius:12px;
   display:grid;place-items:center;
@@ -58,13 +62,13 @@ button,input,select {font-family:inherit}
   display:block;
   font-size:9px;
   letter-spacing:2px;
-  color:#aaa;
+  color:#a87d62;
 }
 .brand span:last-child {line-height:1.2}
 .brand em {font-style:normal;color:var(--orange)}
 .menu-title {
   font-size:10px;
-  color:#aaa;
+  color:#a87d62;
   font-weight:800;
   letter-spacing:1.5px;
   margin:15px 10px;
@@ -76,7 +80,7 @@ button,input,select {font-family:inherit}
   padding:13px;
   border-radius:10px;
   text-align:left;
-  color:#777;
+  color:#a87d62;
   cursor:pointer;
   font-size:13px;
   font-weight:600;
@@ -84,6 +88,7 @@ button,input,select {font-family:inherit}
   align-items:center;
   gap:13px;
   margin-bottom:5px;
+  transition:background-color .18s ease,color .18s ease;
 }
 .nav-link i {font-size:18px}
 .nav-link:hover,.nav-link.active {
@@ -93,7 +98,7 @@ button,input,select {font-family:inherit}
 .nav-link span {margin-left:auto}
 .profile {
   margin-top:auto;
-  border-top:1px solid #eee;
+  border-top:1px solid #e8dcd0;
   padding-top:18px;
   display:flex;
   align-items:center;
@@ -102,12 +107,12 @@ button,input,select {font-family:inherit}
 .avatar {
   width:37px;height:37px;
   border-radius:50%;
-  background:#ffe4d7;
-  color:#e65b25;
+  background:#f3e5df;
+  color:#8b3026;
   display:grid;place-items:center;
   font-weight:800;
 }
-.profile small {display:block;color:#999;font-size:11px}
+.profile small {display:block;color:#a87d62;font-size:11px}
 .main {
   margin-left:250px;
   padding:28px 35px;
@@ -117,12 +122,12 @@ button,input,select {font-family:inherit}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #eee;
+  border-bottom:1px solid #e8dcd0;
   padding-bottom:22px;
 }
 .header h1 {font-size:24px}
 .eyebrow {
-  color:#aaa;
+  color:#a87d62;
   font-size:10px;
   font-weight:800;
   letter-spacing:1.3px;
@@ -134,8 +139,8 @@ button,input,select {font-family:inherit}
   gap:15px;
 }
 .search {
-  background:white;
-  border:1px solid #eee;
+  background:#fffdf9;
+  border:1px solid #e8dcd0;
   border-radius:10px;
   padding:10px 12px;
   display:flex;
@@ -145,7 +150,7 @@ button,input,select {font-family:inherit}
   border:0;outline:0;width:150px;
 }
 .icon-button {
-  background:white;border:0;
+  background:#fffdf9;border:0;
   font-size:20px;cursor:pointer;
 }
 .welcome {
@@ -155,34 +160,36 @@ button,input,select {font-family:inherit}
   margin:27px 0 20px;
 }
 .welcome h2 {font-size:19px}
-.welcome p {font-size:12px;color:#999;margin-top:5px}
+.welcome p {font-size:12px;color:#a87d62;margin-top:5px}
 .btn {
   border:0;border-radius:9px;
   padding:11px 16px;
   cursor:pointer;font-weight:700;
   font-size:12px;
+  transition:background-color .18s ease,color .18s ease,transform .18s ease,opacity .18s ease;
 }
-.primary {background:var(--orange);color:white}
-.secondary {background:white;border:1px solid #eee;color:#555}
-.btn:hover {opacity:.87}
+.primary {background:var(--accent);color:var(--dark)}
+.secondary {background:var(--surface);border:1px solid var(--border);color:var(--orange)}
+.primary:hover {background:var(--accent-hover);opacity:1}
+.btn:hover {opacity:.95;transform:translateY(-1px)}
 .stats {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:15px;
 }
 .card {
-  background:white;
-  border:1px solid #f0eded;
+  background:#fffdf9;
+  border:1px solid #e8dcd0;
   border-radius:15px;
   padding:19px;
-  box-shadow:0 7px 25px #38271b08;
+  box-shadow:0 7px 25px #38231f0a;
   min-width:0;
 }
 .stat-top {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  color:#888;
+  color:#a87d62;
   font-size:12px;
 }
 .stat-icon {
@@ -191,16 +198,16 @@ button,input,select {font-family:inherit}
   display:grid;place-items:center;
   font-size:18px;
 }
-.orange {background:#fff0e8;color:var(--orange)}
-.green {background:#e6f8ef;color:var(--green)}
-.purple {background:#f0edff;color:var(--purple)}
-.blue {background:#eaf3ff;color:var(--blue)}
+.orange {background:#f3e5df;color:var(--orange)}
+.green {background:#eef2ec;color:var(--green)}
+.purple {background:#f3e5df;color:var(--purple)}
+.blue {background:#f3e5df;color:var(--blue)}
 .stat-value {
   font-size:27px;
   font-weight:800;
   margin:12px 0 5px;
 }
-.stat-foot {font-size:10px;color:#999}
+.stat-foot {font-size:10px;color:#a87d62}
 .positive {color:var(--green)}
 .grid {
   display:grid;
@@ -216,16 +223,16 @@ button,input,select {font-family:inherit}
   gap:10px;
 }
 .panel-title h3 {font-size:14px}
-.panel-title p {font-size:11px;color:#999;margin-top:4px}
+.panel-title p {font-size:11px;color:#a87d62;margin-top:4px}
 .chart-box {height:230px}
 .charge {
-  background:linear-gradient(140deg,white,#fff5ee);
+  background:linear-gradient(140deg,#fffdf9,#f3e5df);
 }
 .charge h2 {font-size:31px;margin:25px 0 4px}
-.charge p {font-size:11px;color:#999}
+.charge p {font-size:11px;color:#a87d62}
 .charge-row {
   display:flex;justify-content:space-between;
-  padding:12px 0;border-bottom:1px solid #eee;
+  padding:12px 0;border-bottom:1px solid #e8dcd0;
   font-size:12px;
 }
 .link {
@@ -238,13 +245,13 @@ button,input,select {font-family:inherit}
 table {width:100%;border-collapse:collapse;white-space:nowrap}
 th {
   text-align:left;padding:13px 9px;
-  font-size:9px;color:#aaa;
-  letter-spacing:1px;border-bottom:1px solid #eee;
+  font-size:9px;color:#a87d62;
+  letter-spacing:1px;border-bottom:1px solid #e8dcd0;
 }
 td {
   padding:14px 9px;
-  font-size:11px;color:#625d63;
-  border-bottom:1px solid #f3f0f0;
+  font-size:11px;color:#38231f;
+  border-bottom:1px solid #e8dcd0;
 }
 .status {
   display:inline-block;
@@ -252,11 +259,11 @@ td {
   border-radius:20px;
   font-size:9px;font-weight:700;
 }
-.Pending {background:#fff3df;color:#b77b17}
-.Preparing {background:#fff0e8;color:#e66c32}
-.Ready {background:#e5f8ed;color:#16875c}
-.Completed {background:#f0edff;color:#7865c9}
-.Cancelled {background:#ffeded;color:#d75b5b}
+.Pending {background:#f4c13d;color:#38231f}
+.Preparing {background:#f3e5df;color:#8b3026}
+.Ready {background:#eef2ec;color:#5e785f}
+.Completed {background:#f3e5df;color:#70251f}
+.Cancelled {background:#faefed;color:#b5473a}
 .page {display:none}
 .page.active {display:block}
 .filter-row {
@@ -264,11 +271,15 @@ td {
 }
 .control {
   padding:10px;
-  border:1px solid #eee;
+  border:1px solid #e8dcd0;
   border-radius:8px;
   outline:none;
-  background:white;
+  background:#fffdf9;
   font-size:12px;
+}
+.search:focus-within,.control:focus {
+  border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(112,37,31,.1);
 }
 .donut {
   height:200px;
@@ -278,7 +289,7 @@ td {
 }
 .legend {
   display:grid;grid-template-columns:1fr 1fr;
-  gap:12px;font-size:11px;color:#777;
+  gap:12px;font-size:11px;color:#a87d62;
 }
 .dot {
   width:8px;height:8px;
@@ -290,19 +301,20 @@ td {
 }
 .small-avatar {
   width:28px;height:28px;
-  border-radius:50%;background:#fff0e8;
+  border-radius:50%;background:#f3e5df;
   color:var(--orange);
   display:grid;place-items:center;
   font-weight:700;
 }
 footer {
   padding:25px 0;
-  color:#aaa;font-size:10px;
+  color:#fffdf9;font-size:10px;
+  background:#70251f;
 }
 .menu-toggle {display:none}
 .toast {
   position:fixed;bottom:25px;right:25px;
-  background:#25232a;color:white;
+  background:#38231f;color:#fffdf9;
   padding:13px 20px;border-radius:10px;
   opacity:0;transition:.2s;z-index:30;
   pointer-events:none;
@@ -316,7 +328,7 @@ footer {
   .sidebar {
     transform:translateX(-110%);
     transition:.25s;
-    box-shadow:0 10px 40px #0002;
+    box-shadow:0 10px 40px #38231f1f;
   }
   .sidebar.open {transform:translateX(0)}
   .main {margin-left:0;padding:18px 14px}
@@ -475,7 +487,7 @@ footer {
     <div style="margin-top:22px">
       <div class="charge-row"><span>Eligible orders</span><b>1,284</b></div>
       <div class="charge-row"><span>Charge per order</span><b>₹5</b></div>
-      <div class="charge-row"><span>Collection</span><b style="color:green">On track</b></div>
+      <div class="charge-row"><span>Collection</span><b style="color:#5e785f">On track</b></div>
     </div>
     <button class="link" onclick="showPageByName('reports')">
       View charge report →
@@ -505,9 +517,9 @@ footer {
     </div>
     <div class="donut"><canvas id="statusChart"></canvas></div>
     <div class="legend">
-      <div><i class="dot" style="background:#ff8a50"></i>Preparing <b>42</b></div>
-      <div><i class="dot" style="background:#24b77b"></i>Ready <b>36</b></div>
-      <div><i class="dot" style="background:#927de0"></i>Completed <b>50</b></div>
+      <div><i class="dot" style="background:#70251f"></i>Preparing <b>42</b></div>
+      <div><i class="dot" style="background:#5e785f"></i>Ready <b>36</b></div>
+      <div><i class="dot" style="background:#70251f"></i>Completed <b>50</b></div>
     </div>
   </div>
 </div>
@@ -660,22 +672,23 @@ footer {
 // SAMPLE DATA FOR FRONTEND DEMONSTRATION
 
 let orders = [
- {id:"QP10284",name:"Arun Kumar",hotel:"Royal Biryani Darbar",items:"2 Items",amount:335,time:"1:45 PM",status:"Preparing"},
- {id:"QP10283",name:"Priya S",hotel:"Sri Krishna Sagar",items:"1 Item",amount:95,time:"1:50 PM",status:"Ready"},
- {id:"QP10282",name:"Karthik M",hotel:"Chai & Samosa Junction",items:"3 Items",amount:180,time:"2:00 PM",status:"Pending"},
- {id:"QP10281",name:"Divya R",hotel:"Juice Box & Healthy Cafe",items:"2 Items",amount:220,time:"1:20 PM",status:"Completed"},
- {id:"QP10280",name:"Vignesh P",hotel:"Royal Biryani Darbar",items:"1 Item",amount:240,time:"1:15 PM",status:"Ready"},
- {id:"QP10279",name:"Meena K",hotel:"Sri Krishna Sagar",items:"2 Items",amount:160,time:"1:05 PM",status:"Preparing"},
- {id:"QP10278",name:"Sanjay T",hotel:"Chai & Samosa Junction",items:"1 Item",amount:85,time:"12:55 PM",status:"Completed"},
- {id:"QP10277",name:"Nithya V",hotel:"Juice Box & Healthy Cafe",items:"2 Items",amount:190,time:"12:40 PM",status:"Pending"}
+ {id:"QP10284",name:"Arun Kumar",hotel:"SS Hyderabad Biryani",items:"2 Items",amount:335,time:"1:45 PM",status:"Preparing"},
+ {id:"QP10283",name:"Priya S",hotel:"A2B (Adyar Ananda Bhavan)",items:"1 Item",amount:95,time:"1:50 PM",status:"Ready"},
+ {id:"QP10282",name:"Karthik M",hotel:"Domino's",items:"3 Items",amount:180,time:"2:00 PM",status:"Pending"},
+ {id:"QP10281",name:"Divya R",hotel:"McDonald's",items:"2 Items",amount:220,time:"1:20 PM",status:"Completed"},
+ {id:"QP10280",name:"Vignesh P",hotel:"SS Hyderabad Biryani",items:"1 Item",amount:240,time:"1:15 PM",status:"Ready"},
+ {id:"QP10279",name:"Meena K",hotel:"Sangeetha",items:"2 Items",amount:160,time:"1:05 PM",status:"Preparing"},
+ {id:"QP10278",name:"Sanjay T",hotel:"KFC",items:"1 Item",amount:85,time:"12:55 PM",status:"Completed"},
+ {id:"QP10277",name:"Nithya V",hotel:"A2B (Adyar Ananda Bhavan)",items:"2 Items",amount:190,time:"12:40 PM",status:"Pending"}
 ];
 
 let hotels = [
- ["Royal Biryani Darbar","Indiranagar 100ft Rd",284,"Active"],
- ["Sri Krishna Sagar","Indiranagar",326,"Active"],
- ["Juice Box & Healthy Cafe","HAL 2nd Stage",198,"Active"],
- ["Chai & Samosa Junction","Domlur",176,"Active"],
- ["Spice Route Kitchen","Old Airport Road",120,"Review"]
+ ["A2B (Adyar Ananda Bhavan)","Indiranagar 100ft Rd",284,"Active"],
+ ["Sangeetha","Indiranagar",326,"Active"],
+ ["SS Hyderabad Biryani","HAL 2nd Stage",198,"Active"],
+ ["McDonald's","Domlur",176,"Active"],
+ ["Domino's","Old Airport Road",120,"Active"],
+ ["KFC","Indiranagar 100ft Rd",245,"Active"]
 ];
 
 let customers = [
@@ -836,8 +849,8 @@ document.getElementById("globalSearch").addEventListener("keydown",e=>{
 
 const revenueContext=document.getElementById("revenueChart").getContext("2d");
 const gradient=revenueContext.createLinearGradient(0,0,0,230);
-gradient.addColorStop(0,"rgba(255,107,43,.25)");
-gradient.addColorStop(1,"rgba(255,107,43,0)");
+gradient.addColorStop(0,"rgba(112,37,31,.25)");
+gradient.addColorStop(1,"rgba(112,37,31,0)");
 
 const revenueChart=new Chart(revenueContext,{
  type:"line",
@@ -845,11 +858,11 @@ const revenueChart=new Chart(revenueContext,{
   labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
   datasets:[{
    data:[24500,31000,28000,39000,35000,47000,44150],
-   borderColor:"#ff6b2b",
+   borderColor:"#70251f",
    backgroundColor:gradient,
    fill:true,tension:.4,
    pointRadius:4,
-   pointBackgroundColor:"#ff6b2b"
+   pointBackgroundColor:"#70251f"
   }]
  },
  options:{
@@ -857,7 +870,7 @@ const revenueChart=new Chart(revenueContext,{
   plugins:{legend:{display:false}},
   scales:{
    x:{grid:{display:false}},
-   y:{grid:{color:"#f2eeee"},
+   y:{grid:{color:"#e8dcd0"},
       ticks:{callback:v=>"₹"+(v/1000)+"k"}}
   }
  }
@@ -882,7 +895,7 @@ new Chart(document.getElementById("statusChart"),{
   labels:["Preparing","Ready","Completed"],
   datasets:[{
    data:[42,36,50],
-   backgroundColor:["#ff8a50","#24b77b","#927de0"],
+   backgroundColor:["#70251f","#5e785f","#70251f"],
    borderWidth:0
   }]
  },
@@ -903,7 +916,7 @@ new Chart(document.getElementById("reportChart"),{
   datasets:[{
    label:"Revenue (₹ thousands)",
    data:[120,145,138,165,180,172,205,218,198,230,249,0],
-   backgroundColor:"#ff986c",
+   backgroundColor:"#70251f",
    borderRadius:6
   }]
  },
@@ -913,7 +926,7 @@ new Chart(document.getElementById("reportChart"),{
   plugins:{legend:{display:false}},
   scales:{
    x:{grid:{display:false}},
-   y:{beginAtZero:true,grid:{color:"#eee"},
+   y:{beginAtZero:true,grid:{color:"#e8dcd0"},
       ticks:{callback:v=>"₹"+v+"k"}}
   }
  }
