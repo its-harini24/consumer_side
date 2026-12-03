@@ -1,0 +1,931 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Pickup | Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --orange:#ff6b2b;
+  --light:#fff2e9;
+  --dark:#25232a;
+  --muted:#99939b;
+  --green:#16a36c;
+  --purple:#8569db;
+  --blue:#4789d9;
+  --bg:#fffaf7;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+button,input,select {font-family:inherit}
+.sidebar {
+  width:250px;
+  position:fixed;
+  top:0;bottom:0;left:0;
+  background:white;
+  padding:25px 18px;
+  border-right:1px solid #eee;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:20px;
+  font-weight:800;
+  margin-bottom:42px;
+}
+.logo {
+  background:var(--orange);
+  color:white;
+  width:43px;height:43px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  font-size:23px;
+}
+.brand small {
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#aaa;
+}
+.brand span:last-child {line-height:1.2}
+.brand em {font-style:normal;color:var(--orange)}
+.menu-title {
+  font-size:10px;
+  color:#aaa;
+  font-weight:800;
+  letter-spacing:1.5px;
+  margin:15px 10px;
+}
+.nav-link {
+  width:100%;
+  border:0;
+  background:transparent;
+  padding:13px;
+  border-radius:10px;
+  text-align:left;
+  color:#777;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:5px;
+}
+.nav-link i {font-size:18px}
+.nav-link:hover,.nav-link.active {
+  background:var(--light);
+  color:var(--orange);
+}
+.nav-link span {margin-left:auto}
+.profile {
+  margin-top:auto;
+  border-top:1px solid #eee;
+  padding-top:18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.avatar {
+  width:37px;height:37px;
+  border-radius:50%;
+  background:#ffe4d7;
+  color:#e65b25;
+  display:grid;place-items:center;
+  font-weight:800;
+}
+.profile small {display:block;color:#999;font-size:11px}
+.main {
+  margin-left:250px;
+  padding:28px 35px;
+  min-height:100vh;
+}
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #eee;
+  padding-bottom:22px;
+}
+.header h1 {font-size:24px}
+.eyebrow {
+  color:#aaa;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  margin-bottom:5px;
+}
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.search {
+  background:white;
+  border:1px solid #eee;
+  border-radius:10px;
+  padding:10px 12px;
+  display:flex;
+  gap:8px;
+}
+.search input {
+  border:0;outline:0;width:150px;
+}
+.icon-button {
+  background:white;border:0;
+  font-size:20px;cursor:pointer;
+}
+.welcome {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:27px 0 20px;
+}
+.welcome h2 {font-size:19px}
+.welcome p {font-size:12px;color:#999;margin-top:5px}
+.btn {
+  border:0;border-radius:9px;
+  padding:11px 16px;
+  cursor:pointer;font-weight:700;
+  font-size:12px;
+}
+.primary {background:var(--orange);color:white}
+.secondary {background:white;border:1px solid #eee;color:#555}
+.btn:hover {opacity:.87}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.card {
+  background:white;
+  border:1px solid #f0eded;
+  border-radius:15px;
+  padding:19px;
+  box-shadow:0 7px 25px #38271b08;
+  min-width:0;
+}
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#888;
+  font-size:12px;
+}
+.stat-icon {
+  width:36px;height:36px;
+  border-radius:11px;
+  display:grid;place-items:center;
+  font-size:18px;
+}
+.orange {background:#fff0e8;color:var(--orange)}
+.green {background:#e6f8ef;color:var(--green)}
+.purple {background:#f0edff;color:var(--purple)}
+.blue {background:#eaf3ff;color:var(--blue)}
+.stat-value {
+  font-size:27px;
+  font-weight:800;
+  margin:12px 0 5px;
+}
+.stat-foot {font-size:10px;color:#999}
+.positive {color:var(--green)}
+.grid {
+  display:grid;
+  grid-template-columns:1.7fr 1fr;
+  gap:17px;
+  margin-top:18px;
+}
+.panel-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+  gap:10px;
+}
+.panel-title h3 {font-size:14px}
+.panel-title p {font-size:11px;color:#999;margin-top:4px}
+.chart-box {height:230px}
+.charge {
+  background:linear-gradient(140deg,white,#fff5ee);
+}
+.charge h2 {font-size:31px;margin:25px 0 4px}
+.charge p {font-size:11px;color:#999}
+.charge-row {
+  display:flex;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid #eee;
+  font-size:12px;
+}
+.link {
+  color:var(--orange);
+  border:0;background:none;
+  font-weight:700;font-size:11px;
+  cursor:pointer;margin-top:15px;
+}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;white-space:nowrap}
+th {
+  text-align:left;padding:13px 9px;
+  font-size:9px;color:#aaa;
+  letter-spacing:1px;border-bottom:1px solid #eee;
+}
+td {
+  padding:14px 9px;
+  font-size:11px;color:#625d63;
+  border-bottom:1px solid #f3f0f0;
+}
+.status {
+  display:inline-block;
+  padding:6px 9px;
+  border-radius:20px;
+  font-size:9px;font-weight:700;
+}
+.Pending {background:#fff3df;color:#b77b17}
+.Preparing {background:#fff0e8;color:#e66c32}
+.Ready {background:#e5f8ed;color:#16875c}
+.Completed {background:#f0edff;color:#7865c9}
+.Cancelled {background:#ffeded;color:#d75b5b}
+.page {display:none}
+.page.active {display:block}
+.filter-row {
+  display:flex;gap:10px;flex-wrap:wrap;
+}
+.control {
+  padding:10px;
+  border:1px solid #eee;
+  border-radius:8px;
+  outline:none;
+  background:white;
+  font-size:12px;
+}
+.donut {
+  height:200px;
+  position:relative;
+  max-width:220px;
+  margin:auto;
+}
+.legend {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;font-size:11px;color:#777;
+}
+.dot {
+  width:8px;height:8px;
+  border-radius:50%;display:inline-block;
+  margin-right:6px;
+}
+.customer {
+  display:flex;align-items:center;gap:8px;
+}
+.small-avatar {
+  width:28px;height:28px;
+  border-radius:50%;background:#fff0e8;
+  color:var(--orange);
+  display:grid;place-items:center;
+  font-weight:700;
+}
+footer {
+  padding:25px 0;
+  color:#aaa;font-size:10px;
+}
+.menu-toggle {display:none}
+.toast {
+  position:fixed;bottom:25px;right:25px;
+  background:#25232a;color:white;
+  padding:13px 20px;border-radius:10px;
+  opacity:0;transition:.2s;z-index:30;
+  pointer-events:none;
+}
+.toast.show {opacity:1}
+@media(max-width:1050px) {
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .main {padding:25px 20px}
+}
+@media(max-width:760px) {
+  .sidebar {
+    transform:translateX(-110%);
+    transition:.25s;
+    box-shadow:0 10px 40px #0002;
+  }
+  .sidebar.open {transform:translateX(0)}
+  .main {margin-left:0;padding:18px 14px}
+  .menu-toggle {display:block}
+  .header {justify-content:flex-start;gap:12px}
+  .header-right {margin-left:auto}
+  .search {display:none}
+  .header h1 {font-size:19px}
+  .grid {grid-template-columns:1fr}
+  .welcome {align-items:flex-start;gap:10px}
+}
+@media(max-width:420px) {
+  .stats {gap:9px}
+  .card {padding:13px}
+  .stat-value {font-size:22px}
+  .stat-top {font-size:10px}
+  .welcome {flex-direction:column}
+  .legend {grid-template-columns:1fr}
+}
+@media print {
+  .sidebar,.header-right,.menu-toggle,.btn {display:none}
+  .main {margin:0}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo"><i class="bi bi-bag-check-fill"></i></div>
+    <span>Quick<em>Pickup</em><small>ADMIN PORTAL</small></span>
+  </div>
+
+  <div class="menu-title">WORKSPACE</div>
+
+  <button class="nav-link active" onclick="showPage('dashboard',this)">
+    <i class="bi bi-grid-1x2-fill"></i> Dashboard
+  </button>
+  <button class="nav-link" onclick="showPage('orders',this)">
+    <i class="bi bi-receipt"></i> Orders <span>8</span>
+  </button>
+  <button class="nav-link" onclick="showPage('hotels',this)">
+    <i class="bi bi-shop"></i> Hotels
+  </button>
+  <button class="nav-link" onclick="showPage('customers',this)">
+    <i class="bi bi-people"></i> Customers
+  </button>
+  <button class="nav-link" onclick="showPage('reports',this)">
+    <i class="bi bi-bar-chart-line"></i> Reports
+  </button>
+
+  <div class="menu-title">PREFERENCES</div>
+  <button class="nav-link" onclick="notify('Settings coming soon')">
+    <i class="bi bi-gear"></i> Settings
+  </button>
+  <button class="nav-link" onclick="notify('Help center coming soon')">
+    <i class="bi bi-question-circle"></i> Help & Support
+  </button>
+
+  <div class="profile">
+    <div class="avatar">RS</div>
+    <div><b>Rithik SR</b><small>Frontend Admin</small></div>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="header">
+  <button class="icon-button menu-toggle" onclick="toggleMenu()">
+    <i class="bi bi-list"></i>
+  </button>
+  <div>
+    <div class="eyebrow">QUICK PICKUP / MANAGEMENT</div>
+    <h1 id="pageHeading">Dashboard Overview</h1>
+  </div>
+  <div class="header-right">
+    <div class="search">
+      <i class="bi bi-search"></i>
+      <input id="globalSearch" placeholder="Search pages...">
+    </div>
+    <button class="icon-button" onclick="notify('No new notifications')">
+      <i class="bi bi-bell"></i>
+    </button>
+    <div class="avatar">RS</div>
+  </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+<div class="welcome">
+  <div>
+    <h2>Good afternoon, Rithik ✦</h2>
+    <p>Here's what's happening with Quick Pickup today.</p>
+  </div>
+  <button class="btn secondary" onclick="window.print()">
+    <i class="bi bi-download"></i> Export
+  </button>
+</div>
+
+<div class="stats">
+  <div class="card">
+    <div class="stat-top">Total Orders
+      <span class="stat-icon orange"><i class="bi bi-receipt"></i></span>
+    </div>
+    <div class="stat-value">1,284</div>
+    <div class="stat-foot positive">↑ 12.8% vs last month</div>
+  </div>
+
+  <div class="card">
+    <div class="stat-top">Total Revenue
+      <span class="stat-icon purple"><i class="bi bi-currency-rupee"></i></span>
+    </div>
+    <div class="stat-value">₹2,48,650</div>
+    <div class="stat-foot positive">↑ 8.4% vs last month</div>
+  </div>
+
+  <div class="card">
+    <div class="stat-top">Active Hotels
+      <span class="stat-icon green"><i class="bi bi-shop"></i></span>
+    </div>
+    <div class="stat-value">48</div>
+    <div class="stat-foot positive">4 new this month</div>
+  </div>
+
+  <div class="card">
+    <div class="stat-top">Customers
+      <span class="stat-icon blue"><i class="bi bi-people"></i></span>
+    </div>
+    <div class="stat-value">3,642</div>
+    <div class="stat-foot positive">↑ 18.2% vs last month</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="panel-title">
+      <div><h3>Revenue Analytics</h3><p>Weekly revenue overview</p></div>
+      <select class="control" id="chartPeriod">
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+      </select>
+    </div>
+    <div class="chart-box"><canvas id="revenueChart"></canvas></div>
+  </div>
+
+  <div class="card charge">
+    <div class="panel-title">
+      <div><h3>Hotel Order Charges</h3><p>₹5 platform charge per order</p></div>
+      <span class="stat-icon orange"><i class="bi bi-lightning-fill"></i></span>
+    </div>
+    <h2>₹6,420</h2>
+    <p>Illustrative charge total</p>
+    <div style="margin-top:22px">
+      <div class="charge-row"><span>Eligible orders</span><b>1,284</b></div>
+      <div class="charge-row"><span>Charge per order</span><b>₹5</b></div>
+      <div class="charge-row"><span>Collection</span><b style="color:green">On track</b></div>
+    </div>
+    <button class="link" onclick="showPageByName('reports')">
+      View charge report →
+    </button>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="panel-title">
+      <div><h3>Recent Orders</h3><p>Latest pickup activity</p></div>
+      <button class="link" onclick="showPageByName('orders')">View All →</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ORDER ID</th><th>CUSTOMER</th><th>HOTEL</th><th>AMOUNT</th><th>STATUS</th></tr>
+        </thead>
+        <tbody id="recentOrders"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">
+      <div><h3>Order Status</h3><p>Today's distribution</p></div>
+    </div>
+    <div class="donut"><canvas id="statusChart"></canvas></div>
+    <div class="legend">
+      <div><i class="dot" style="background:#ff8a50"></i>Preparing <b>42</b></div>
+      <div><i class="dot" style="background:#24b77b"></i>Ready <b>36</b></div>
+      <div><i class="dot" style="background:#927de0"></i>Completed <b>50</b></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ORDERS -->
+
+<section class="page" id="orders">
+  <div class="welcome">
+    <div><h2>Order Management</h2><p>Monitor and manage customer pickup orders.</p></div>
+    <button class="btn primary" onclick="exportOrders()"> <i class="bi bi-download"></i> Export Orders</button>
+  </div>
+
+  <div class="stats">
+    <div class="card"><div class="stat-top">All Orders</div><div class="stat-value">1,284</div></div>
+    <div class="card"><div class="stat-top">Pending</div><div class="stat-value">18</div></div>
+    <div class="card"><div class="stat-top">Preparing</div><div class="stat-value">42</div></div>
+    <div class="card"><div class="stat-top">Ready for Pickup</div><div class="stat-value">36</div></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="panel-title">
+      <div><h3>All Orders</h3><p>Search and update order statuses.</p></div>
+      <div class="filter-row">
+        <input class="control" id="orderSearch" placeholder="Search order/customer">
+        <select class="control" id="statusFilter">
+          <option value="All">All Statuses</option>
+          <option>Pending</option>
+          <option>Preparing</option>
+          <option>Ready</option>
+          <option>Completed</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ORDER ID</th><th>CUSTOMER</th><th>HOTEL</th><th>ITEMS</th><th>AMOUNT</th><th>PICKUP</th><th>STATUS</th><th>UPDATE</th></tr>
+        </thead>
+        <tbody id="ordersTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+
+<section class="page" id="hotels">
+  <div class="welcome">
+    <div><h2>Hotel Management</h2><p>Manage restaurant partners and order charges.</p></div>
+    <button class="btn primary" onclick="notify('Connect this action to your hotel registration API')">
+      <i class="bi bi-plus-lg"></i> Add Hotel
+    </button>
+  </div>
+
+  <div class="stats">
+    <div class="card"><div class="stat-top">Total Hotels</div><div class="stat-value">48</div></div>
+    <div class="card"><div class="stat-top">Active Hotels</div><div class="stat-value">44</div></div>
+    <div class="card"><div class="stat-top">Total Orders</div><div class="stat-value">1,284</div></div>
+    <div class="card"><div class="stat-top">Hotel Charges</div><div class="stat-value">₹6,420</div></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="panel-title">
+      <div><h3>Hotel Directory</h3><p>Partner information and charge tracking.</p></div>
+      <input class="control" id="hotelSearch" placeholder="Search hotel">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>HOTEL NAME</th><th>LOCATION</th><th>ORDERS</th><th>₹5 CHARGES</th><th>STATUS</th></tr></thead>
+        <tbody id="hotelTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMERS -->
+
+<section class="page" id="customers">
+  <div class="welcome">
+    <div><h2>Customer Management</h2><p>View registered customers and their activity.</p></div>
+    <button class="btn secondary" onclick="window.print()">Export List</button>
+  </div>
+
+  <div class="stats">
+    <div class="card"><div class="stat-top">Total Customers</div><div class="stat-value">3,642</div></div>
+    <div class="card"><div class="stat-top">Active Today</div><div class="stat-value">186</div></div>
+    <div class="card"><div class="stat-top">New Customers</div><div class="stat-value">428</div></div>
+    <div class="card"><div class="stat-top">Repeat Customers</div><div class="stat-value">62%</div></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="panel-title">
+      <div><h3>Customer Directory</h3><p>Registered customer information.</p></div>
+      <input class="control" id="customerSearch" placeholder="Search customer">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>PHONE</th><th>ORDERS</th><th>LAST ORDER</th><th>STATUS</th></tr></thead>
+        <tbody id="customerTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTS -->
+
+<section class="page" id="reports">
+  <div class="welcome">
+    <div><h2>Reports & Analytics</h2><p>Analyze revenue, orders and hotel charges.</p></div>
+    <button class="btn primary" onclick="window.print()"><i class="bi bi-download"></i> Print Report</button>
+  </div>
+
+  <div class="stats">
+    <div class="card"><div class="stat-top">Gross Revenue</div><div class="stat-value">₹2,48,650</div></div>
+    <div class="card"><div class="stat-top">Orders Processed</div><div class="stat-value">1,284</div></div>
+    <div class="card"><div class="stat-top">₹5 Order Charges</div><div class="stat-value">₹6,420</div></div>
+    <div class="card"><div class="stat-top">Average Order</div><div class="stat-value">₹194</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="panel-title">
+        <div><h3>Monthly Revenue Report</h3><p>Revenue performance for 2026</p></div>
+      </div>
+      <div class="chart-box"><canvas id="reportChart"></canvas></div>
+    </div>
+    <div class="card charge">
+      <h3>₹5 Charge Calculation</h3>
+      <h2>₹6,420</h2>
+      <p>Example platform charge calculation</p>
+      <div style="margin-top:20px">
+        <div class="charge-row"><span>Eligible orders</span><b>1,284</b></div>
+        <div class="charge-row"><span>Per order charge</span><b>₹5</b></div>
+        <div class="charge-row"><span>Calculation</span><b>1,284 × 5</b></div>
+      </div>
+      <p style="margin-top:20px">Note: Confirm the chargeable-order rules with the backend team.</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Quick Pickup · Admin Portal <span style="float:right">Made for faster pickups ⚡</span></footer>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// SAMPLE DATA FOR FRONTEND DEMONSTRATION
+
+let orders = [
+ {id:"QP10284",name:"Arun Kumar",hotel:"Royal Biryani Darbar",items:"2 Items",amount:335,time:"1:45 PM",status:"Preparing"},
+ {id:"QP10283",name:"Priya S",hotel:"Sri Krishna Sagar",items:"1 Item",amount:95,time:"1:50 PM",status:"Ready"},
+ {id:"QP10282",name:"Karthik M",hotel:"Chai & Samosa Junction",items:"3 Items",amount:180,time:"2:00 PM",status:"Pending"},
+ {id:"QP10281",name:"Divya R",hotel:"Juice Box & Healthy Cafe",items:"2 Items",amount:220,time:"1:20 PM",status:"Completed"},
+ {id:"QP10280",name:"Vignesh P",hotel:"Royal Biryani Darbar",items:"1 Item",amount:240,time:"1:15 PM",status:"Ready"},
+ {id:"QP10279",name:"Meena K",hotel:"Sri Krishna Sagar",items:"2 Items",amount:160,time:"1:05 PM",status:"Preparing"},
+ {id:"QP10278",name:"Sanjay T",hotel:"Chai & Samosa Junction",items:"1 Item",amount:85,time:"12:55 PM",status:"Completed"},
+ {id:"QP10277",name:"Nithya V",hotel:"Juice Box & Healthy Cafe",items:"2 Items",amount:190,time:"12:40 PM",status:"Pending"}
+];
+
+let hotels = [
+ ["Royal Biryani Darbar","Indiranagar 100ft Rd",284,"Active"],
+ ["Sri Krishna Sagar","Indiranagar",326,"Active"],
+ ["Juice Box & Healthy Cafe","HAL 2nd Stage",198,"Active"],
+ ["Chai & Samosa Junction","Domlur",176,"Active"],
+ ["Spice Route Kitchen","Old Airport Road",120,"Review"]
+];
+
+let customers = [
+ ["AK","Arun Kumar","arun@example.com","+91 9876543210",18,"Today","Active"],
+ ["PS","Priya S","priya@example.com","+91 9876543211",12,"Today","Active"],
+ ["KM","Karthik M","karthik@example.com","+91 9876543212",9,"Yesterday","Active"],
+ ["DR","Divya R","divya@example.com","+91 9876543213",24,"Yesterday","Active"],
+ ["VK","Vignesh P","vignesh@example.com","+91 9876543214",6,"22 Nov","Active"],
+ ["MK","Meena K","meena@example.com","+91 9876543215",3,"21 Nov","Inactive"]
+];
+
+// NAVIGATION
+
+function showPage(page,button) {
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+
+ document.querySelectorAll(".nav-link").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+ else {
+   const navs=document.querySelectorAll(".nav-link");
+   const pages=["dashboard","orders","hotels","customers","reports"];
+   navs.forEach((b,i)=>{if(pages[i]===page)b.classList.add("active")});
+ }
+ const titles={
+  dashboard:"Dashboard Overview",
+  orders:"Order Management",
+  hotels:"Hotel Management",
+  customers:"Customer Management",
+  reports:"Reports & Analytics"
+ };
+ document.getElementById("pageHeading").textContent=titles[page];
+ document.getElementById("sidebar").classList.remove("open");
+}
+
+function showPageByName(page){showPage(page)}
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+
+function notify(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+// ORDER TABLE
+
+function orderHTML(o,editable=false){
+ return `<tr>
+ <td><b>#${o.id}</b></td>
+ <td>${o.name}</td>
+ <td>${o.hotel}</td>
+ <td>${o.items}</td>
+ <td><b>₹${o.amount}</b></td>
+ <td>${o.time}</td>
+ <td><span class="status ${o.status}">${o.status}</span></td>
+ ${editable?`<td><select class="control" onchange="updateStatus('${o.id}',this.value)">
+ ${["Pending","Preparing","Ready","Completed","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}
+ </select></td>`:""}
+ </tr>`;
+}
+
+function renderRecent(){
+ document.getElementById("recentOrders").innerHTML=
+ orders.slice(0,5).map(o=>orderHTML(o)).join("");
+}
+
+function renderOrders(){
+ const q=(document.getElementById("orderSearch")?.value||"").toLowerCase();
+ const filter=document.getElementById("statusFilter")?.value||"All";
+
+ const result=orders.filter(o=>
+  (filter==="All"||o.status===filter)&&
+  [o.id,o.name,o.hotel].join(" ").toLowerCase().includes(q)
+ );
+
+ document.getElementById("ordersTable").innerHTML=
+ result.map(o=>orderHTML(o,true)).join("")||
+ '<tr><td colspan="8">No matching orders found.</td></tr>';
+}
+
+function updateStatus(id,status){
+ const order=orders.find(o=>o.id===id);
+ order.status=status;
+ renderOrders();
+ renderRecent();
+ notify("Order #"+id+" updated to "+status);
+}
+
+document.getElementById("orderSearch").addEventListener("input",renderOrders);
+document.getElementById("statusFilter").addEventListener("change",renderOrders);
+
+// HOTEL TABLE
+
+function renderHotels(){
+ const q=document.getElementById("hotelSearch").value.toLowerCase();
+
+ document.getElementById("hotelTable").innerHTML=
+ hotels.filter(h=>h.join(" ").toLowerCase().includes(q)).map(h=>`
+ <tr>
+ <td><b>${h[0]}</b></td>
+ <td>${h[1]}</td>
+ <td>${h[2]}</td>
+ <td><b>₹${(h[2]*5).toLocaleString("en-IN")}</b></td>
+ <td><span class="status ${h[3]==="Active"?"Ready":"Pending"}">${h[3]}</span></td>
+ </tr>`).join("");
+}
+document.getElementById("hotelSearch").addEventListener("input",renderHotels);
+
+// CUSTOMER TABLE
+
+function renderCustomers(){
+ const q=document.getElementById("customerSearch").value.toLowerCase();
+
+ document.getElementById("customerTable").innerHTML=
+ customers.filter(c=>c.join(" ").toLowerCase().includes(q)).map(c=>`
+ <tr>
+ <td><div class="customer"><span class="small-avatar">${c[0]}</span><b>${c[1]}</b></div></td>
+ <td>${c[2]}</td>
+ <td>${c[3]}</td>
+ <td>${c[4]}</td>
+ <td>${c[5]}</td>
+ <td><span class="status ${c[6]==="Active"?"Ready":"Cancelled"}">${c[6]}</span></td>
+ </tr>`).join("");
+}
+document.getElementById("customerSearch").addEventListener("input",renderCustomers);
+
+// EXPORT ORDERS TO CSV
+
+function exportOrders(){
+ const rows=[
+ ["Order ID","Customer","Hotel","Items","Amount","Pickup","Status"],
+ ...orders.map(o=>[o.id,o.name,o.hotel,o.items,o.amount,o.time,o.status])
+ ];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob([csv],{type:"text/csv"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="quick-pickup-orders.csv";a.click();
+ URL.revokeObjectURL(url);
+ notify("Orders exported successfully");
+}
+
+// SEARCH SHORTCUT
+
+document.getElementById("globalSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const q=e.target.value.toLowerCase();
+  const page=q.includes("order")?"orders":
+   q.includes("hotel")?"hotels":
+   q.includes("customer")?"customers":
+   q.includes("report")?"reports":"dashboard";
+  showPageByName(page);
+ }
+});
+
+// REVENUE CHART
+
+const revenueContext=document.getElementById("revenueChart").getContext("2d");
+const gradient=revenueContext.createLinearGradient(0,0,0,230);
+gradient.addColorStop(0,"rgba(255,107,43,.25)");
+gradient.addColorStop(1,"rgba(255,107,43,0)");
+
+const revenueChart=new Chart(revenueContext,{
+ type:"line",
+ data:{
+  labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+  datasets:[{
+   data:[24500,31000,28000,39000,35000,47000,44150],
+   borderColor:"#ff6b2b",
+   backgroundColor:gradient,
+   fill:true,tension:.4,
+   pointRadius:4,
+   pointBackgroundColor:"#ff6b2b"
+  }]
+ },
+ options:{
+  responsive:true,maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{
+   x:{grid:{display:false}},
+   y:{grid:{color:"#f2eeee"},
+      ticks:{callback:v=>"₹"+(v/1000)+"k"}}
+  }
+ }
+});
+
+document.getElementById("chartPeriod").addEventListener("change",e=>{
+ if(e.target.value==="week"){
+  revenueChart.data.labels=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  revenueChart.data.datasets[0].data=[24500,31000,28000,39000,35000,47000,44150];
+ }else{
+  revenueChart.data.labels=["1-5","6-10","11-15","16-20","21-25","26-30"];
+  revenueChart.data.datasets[0].data=[52000,68000,73500,81200,92400,110500];
+ }
+ revenueChart.update();
+});
+
+// ORDER STATUS CHART
+
+new Chart(document.getElementById("statusChart"),{
+ type:"doughnut",
+ data:{
+  labels:["Preparing","Ready","Completed"],
+  datasets:[{
+   data:[42,36,50],
+   backgroundColor:["#ff8a50","#24b77b","#927de0"],
+   borderWidth:0
+  }]
+ },
+ options:{
+  responsive:true,
+  maintainAspectRatio:false,
+  cutout:"75%",
+  plugins:{legend:{display:false}}
+ }
+});
+
+// MONTHLY REPORT CHART
+
+new Chart(document.getElementById("reportChart"),{
+ type:"bar",
+ data:{
+  labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  datasets:[{
+   label:"Revenue (₹ thousands)",
+   data:[120,145,138,165,180,172,205,218,198,230,249,0],
+   backgroundColor:"#ff986c",
+   borderRadius:6
+  }]
+ },
+ options:{
+  responsive:true,
+  maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{
+   x:{grid:{display:false}},
+   y:{beginAtZero:true,grid:{color:"#eee"},
+      ticks:{callback:v=>"₹"+v+"k"}}
+  }
+ }
+});
+
+// INITIAL RENDER
+
+renderRecent();
+renderOrders();
+renderHotels();
+renderCustomers();
+
+</script>
+</body>
+</html>
