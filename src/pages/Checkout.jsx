@@ -7,17 +7,19 @@ import {
   MapPin,
   ShieldCheck,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import BillSummary, { calculateBill } from "../components/BillSummary.jsx";
 import BottomNavigation from "../components/BottomNavigation.jsx";
 import LocationModal from "../components/LocationModal.jsx";
 import Navbar from "../components/Navbar.jsx";
+import OrderCelebration from "../components/OrderCelebration.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { useOrders } from "../context/OrderContext.jsx";
 import { usePickupLocation } from "../context/PickupContext.jsx";
 import { useProfile } from "../context/ProfileContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
+import { prepareOrderCelebrationAudio } from "../utils/orderCelebrationAudio.js";
 
 export default function Checkout() {
   const { items, subtotal, primaryRestaurant, preferences, clearCart } = useCart();
@@ -34,6 +36,15 @@ export default function Checkout() {
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
+  const [celebrationOrder, setCelebrationOrder] = useState(null);
+  const submissionInProgressRef = useRef(false);
+  const celebrationCompletedRef = useRef(false);
+
+  const handleCelebrationComplete = useCallback(() => {
+    if (celebrationCompletedRef.current) return;
+    celebrationCompletedRef.current = true;
+    navigate("/tracking", { replace: true });
+  }, [navigate]);
 
   useEffect(() => {
     setCustomer((prev) => ({
@@ -50,7 +61,7 @@ export default function Checkout() {
 
   const placeOrder = async (event) => {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (submissionInProgressRef.current) return;
 
     const trimmedName = customer.name.trim();
     const trimmedPhone = customer.phone.trim();
@@ -66,7 +77,9 @@ export default function Checkout() {
     }
 
     setError("");
+    submissionInProgressRef.current = true;
     setIsSubmitting(true);
+    prepareOrderCelebrationAudio();
 
     try {
       await new Promise((resolve) => window.setTimeout(resolve, 650));
@@ -93,10 +106,11 @@ export default function Checkout() {
 
       clearCart();
       showToast(`Order ${order.id} placed! Tracking started.`);
-      navigate("/tracking", { replace: true });
+      setCelebrationOrder(order);
     } catch {
       setError("Unable to place your order right now. Please try again.");
       showToast("Order submission failed", "error");
+      submissionInProgressRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -271,6 +285,9 @@ export default function Checkout() {
       </main>
       <BottomNavigation />
       <LocationModal open={locationOpen} onClose={() => setLocationOpen(false)} />
+      {celebrationOrder && (
+        <OrderCelebration order={celebrationOrder} onComplete={handleCelebrationComplete} />
+      )}
     </>
   );
 }

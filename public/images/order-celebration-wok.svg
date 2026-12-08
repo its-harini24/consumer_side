@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" fill="none">
+  <defs>
+    <linearGradient id="wok-body" x1="180" y1="250" x2="820" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60676A"/>
+      <stop offset=".18" stop-color="#202529"/>
+      <stop offset=".48" stop-color="#0D1114"/>
+      <stop offset=".76" stop-color="#303639"/>
+      <stop offset="1" stop-color="#090D10"/>
+    </linearGradient>
+    <linearGradient id="wok-highlight" x1="190" y1="255" x2="820" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3D0A1" stop-opacity=".85"/>
+      <stop offset=".16" stop-color="#8D9291" stop-opacity=".72"/>
+      <stop offset=".5" stop-color="#292F32"/>
+      <stop offset=".83" stop-color="#A3A29C" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#F2C583" stop-opacity=".75"/>
+    </linearGradient>
+    <radialGradient id="pan-interior" cx="0" cy="0" r="1" gradientTransform="matrix(0 116 -362 0 500 248)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70402B"/>
+      <stop offset=".58" stop-color="#35251F"/>
+      <stop offset="1" stop-color="#14191B"/>
+    </radialGradient>
+    <radialGradient id="rice-base" cx="0" cy="0" r="1" gradientTransform="matrix(0 102 -334 0 500 238)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7D995"/>
+      <stop offset=".68" stop-color="#DDAE5D"/>
+      <stop offset="1" stop-color="#A86A35"/>
+    </radialGradient>
+    <linearGradient id="handle" x1="75" y1="296" x2="210" y2="336" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171B1D"/>
+      <stop offset=".38" stop-color="#727777"/>
+      <stop offset=".7" stop-color="#252A2D"/>
+      <stop offset="1" stop-color="#A5A29A"/>
+    </linearGradient>
+    <pattern id="rice-grains" width="48" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path d="M3 8c5-4 12-4 17 0-5 4-12 5-17 0Z" fill="#FFF0C3"/>
+      <path d="M25 5c4-3 10-2 13 1-4 3-9 4-13-1Z" fill="#FFE7AE"/>
+      <path d="M16 23c4-4 11-4 15 0-4 4-10 5-15 0Z" fill="#F5D38C"/>
+      <path d="M39 23c3-3 7-3 10 0-3 3-7 3-10 0Z" fill="#FFF2CD"/>
+      <path d="M0 29c3-3 7-3 10 0-3 3-7 3-10 0Z" fill="#EFC77D"/>
+    </pattern>
+    <clipPath id="rice-clip">
+      <ellipse cx="500" cy="245" rx="307" ry="78"/>
+    </clipPath>
+    <filter id="pan-shadow" x="85" y="215" width="830" height="348" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="500" cy="523" rx="327" ry="35" fill="#000" fill-opacity=".4" filter="url(#pan-shadow)"/>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="m202 272-111 30c-13 4-19 18-11 29l13 17c7 9 19 13 30 9l111-41" fill="url(#handle)" stroke="#B5A68E" stroke-opacity=".62" stroke-width="8"/>
+    <path d="m798 272 111 30c13 4 19 18 11 29l-13 17c-7 9-19 13-30 9l-111-41" fill="url(#handle)" stroke="#B5A68E" stroke-opacity=".62" stroke-width="8"/>
+    <path d="m137 320 41-12m685 12-41-12" stroke="#E4D2B0" stroke-opacity=".55" stroke-width="4"/>
+  </g>
+
+  <path d="M165 255c6 132 151 229 335 229s329-97 335-229l-60 12c-12 92-124 158-275 158s-263-66-275-158l-60-12Z" fill="url(#wok-body)" stroke="#D8C6A7" stroke-opacity=".58" stroke-width="7"/>
+  <path d="M225 274c19 82 128 140 275 140s256-58 275-140" stroke="url(#wok-highlight)" stroke-width="12" opacity=".8"/>
+  <ellipse cx="500" cy="259" rx="337" ry="104" fill="#111619" stroke="url(#wok-highlight)" stroke-width="18"/>
+  <ellipse cx="500" cy="251" rx="319" ry="91" fill="url(#pan-interior)" stroke="#A99B82" stroke-opacity=".58" stroke-width="3"/>
+
+  <ellipse cx="500" cy="245" rx="307" ry="78" fill="url(#rice-base)"/>
+  <g clip-path="url(#rice-clip)">
+    <rect x="190" y="165" width="620" height="170" fill="url(#rice-grains)" opacity=".92"/>
+    <path d="M240 245c76-68 166-76 242-31 81-57 190-31 281 32-76 57-153 74-262 59-100 17-182-2-261-60Z" fill="#F0CE88" fill-opacity=".28"/>
+
+    <circle cx="286" cy="223" r="11" fill="#4C9A59"/>
+    <circle cx="365" cy="272" r="10" fill="#397A46"/>
+    <circle cx="450" cy="209" r="12" fill="#579B50"/>
+    <circle cx="555" cy="270" r="11" fill="#347B46"/>
+    <circle cx="645" cy="218" r="12" fill="#589D53"/>
+    <circle cx="718" cy="258" r="10" fill="#397D4A"/>
+    <circle cx="510" cy="236" r="8" fill="#73AD5A"/>
+    <circle cx="318" cy="257" r="7" fill="#75AB58"/>
+    <circle cx="678" cy="277" r="7" fill="#6BA753"/>
+
+    <path d="m326 207 22-10 15 13-24 13-18-5 5-11Z" fill="#F28C3F"/>
+    <path d="m417 259 25-11 15 14-24 13-18-5 2-11Z" fill="#E97835"/>
+    <path d="m592 203 22-9 14 13-23 13-17-5 4-12Z" fill="#F3913F"/>
+    <path d="m686 236 23-10 14 12-23 13-17-5 3-10Z" fill="#E97A36"/>
+    <path d="m270 271 18-9 12 10-18 12-14-4 2-9Z" fill="#EF8B3A"/>
+    <path d="m523 208 19-9 13 11-21 12-14-4 3-10Z" fill="#F39B45"/>
+
+    <path d="M380 226c12-12 29-13 42-4l-10 17c-11 9-25 8-34-1l-9-5 11-7Z" fill="#F8E7B8"/>
+    <path d="M574 250c13-12 29-12 40-3l-10 17c-11 9-25 8-34-1l-9-5 13-8Z" fill="#FFF0CA"/>
+    <path d="M458 282c10-9 22-10 32-3l-8 13c-8 7-19 6-27-1l-7-4 10-5Z" fill="#F2D79F"/>
+
+    <path d="M300 190c9-8 17-8 24-2m192 51c9-7 17-7 24-1m-260 25 15-5m354-56 17-7m34 70 14-6m-228-70 13-5" stroke="#A74A32" stroke-linecap="round" stroke-width="4" opacity=".8"/>
+    <path d="m382 187 8 3m148 83 7 3m-232-12 8 3m315-57 8 3m-111-30 8 3" stroke="#F6F0D8" stroke-linecap="round" stroke-width="3"/>
+  </g>
+
+  <ellipse cx="500" cy="259" rx="337" ry="104" stroke="url(#wok-highlight)" stroke-width="16"/>
+  <ellipse cx="500" cy="251" rx="318" ry="90" stroke="#FFF0D0" stroke-opacity=".26" stroke-width="2"/>
+  <path d="M278 412c47 28 126 43 222 43s175-15 222-43" stroke="#C9B89A" stroke-opacity=".34" stroke-linecap="round" stroke-width="5"/>
+</svg>
